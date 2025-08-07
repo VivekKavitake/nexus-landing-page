@@ -353,9 +353,35 @@
 
         .mobile-cta {
           display: flex;
+          flex-direction: column;
           justify-content: center;
+          align-items: center;
           /* margin-top: 30px; */
           width: 100%;
+        }
+
+        .mobile-theme-toggle {
+          display: none;
+          width: 100%;
+          padding: 15px;
+          background: transparent;
+          border: none;
+          color: var(--text-color);
+          font-weight: 500;
+          cursor: pointer;
+          transition: var(--transition);
+          border-radius: 8px;
+          margin-bottom: 15px;
+          text-align: center;
+          font-size: 1rem;
+        }
+
+        .mobile-theme-toggle:hover {
+          background: rgba(108, 99, 255, 0.1);
+        }
+
+        .mobile-theme-toggle i {
+          margin-right: 8px;
         }
 
         .desktop-cta {
@@ -374,6 +400,16 @@
           position: absolute;
           top: 20px;
           right: 70px;
+        }
+
+        .mobile-theme-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .theme-toggle.desktop-only {
+          display: none;
         }
       }
 
@@ -963,6 +999,7 @@
             <li><a href="#contact">Contact</a></li>
           </ul>
           <div class="desktop-cta">
+            <!-- Desktop Theme Toggle -->
             <button
               class="theme-toggle"
               id="theme-toggle"
@@ -973,6 +1010,14 @@
             <button class="cta-button">Let's Talk</button>
           </div>
           <div class="mobile-cta">
+            <!-- Mobile Theme Toggle -->
+            <button
+              class="mobile-theme-toggle"
+              id="mobile-theme-toggle"
+              aria-label="Toggle theme"
+            >
+              <i class="fas fa-moon"></i> <span>Dark Mode</span>
+            </button>
             <button class="cta-button">Get Started</button>
           </div>
         </nav>
@@ -1291,7 +1336,7 @@
 
     <!--Script-->
     <script>
-      // Improved hamburger menu toggle with animation
+      // hamburger menu toggle with animation
       const hamburger = document.getElementById("hamburger");
       const navMenu = document.getElementById("nav-menu");
 
@@ -1318,7 +1363,10 @@
 
       // Theme toggle functionality
       const themeToggle = document.getElementById("theme-toggle");
+      const mobileThemeToggle = document.getElementById("mobile-theme-toggle");
       const themeIcon = themeToggle.querySelector("i");
+      const mobileThemeIcon = mobileThemeToggle.querySelector("i");
+      const mobileThemeText = mobileThemeToggle.querySelector("span");
 
       // Check for saved theme preference or respect OS preference
       if (
@@ -1329,21 +1377,33 @@
         document.body.classList.add("dark-theme");
         themeIcon.classList.remove("fa-moon");
         themeIcon.classList.add("fa-sun");
+        mobileThemeIcon.classList.remove("fa-moon");
+        mobileThemeIcon.classList.add("fa-sun");
+        mobileThemeText.textContent = "Light Mode";
       }
 
-      themeToggle.addEventListener("click", () => {
+      function toggleTheme() {
         document.body.classList.toggle("dark-theme");
 
         if (document.body.classList.contains("dark-theme")) {
           themeIcon.classList.remove("fa-moon");
           themeIcon.classList.add("fa-sun");
+          mobileThemeIcon.classList.remove("fa-moon");
+          mobileThemeIcon.classList.add("fa-sun");
+          mobileThemeText.textContent = "Light Mode";
           localStorage.setItem("theme", "dark");
         } else {
           themeIcon.classList.remove("fa-sun");
           themeIcon.classList.add("fa-moon");
+          mobileThemeIcon.classList.remove("fa-sun");
+          mobileThemeIcon.classList.add("fa-moon");
+          mobileThemeText.textContent = "Dark Mode";
           localStorage.setItem("theme", "light");
         }
-      });
+      }
+
+      themeToggle.addEventListener("click", toggleTheme);
+      mobileThemeToggle.addEventListener("click", toggleTheme);
 
       // Animation on scroll
       function animateOnScroll() {
